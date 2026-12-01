@@ -35,7 +35,7 @@ app.get('/health', (_req, res) => {
 
 // Registra as rotas de usuários sob o prefixo /users
 // Ex: GET /users, GET /users/:id, POST /users, etc.
-app.use('/users', userRouter)
+app.use('/', userRouter)
 
 // Middleware global de erros (DEVE ser o último app.use registrado)
 app.use(errorHandler)

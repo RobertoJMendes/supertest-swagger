@@ -85,7 +85,7 @@ router.get('/:id', async (req: Request<UserParams>, res: Response) => {
  * POST /
  * Cria um novo usuário no banco de dados.
  */
-router.post('/', async (req: Request<{}, {}, CreateUserBody>, res: Response) => {
+router.post('/cadastro', async (req: Request<{}, {}, CreateUserBody>, res: Response) => {
   const { name, email, password } = req.body
 
   // Validação básica para impedir campos vazios ou apenas com espaços
