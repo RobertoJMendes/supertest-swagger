@@ -1,15 +1,12 @@
 import express from 'express'
 import cors from 'cors'
 import swaggerUi from 'swagger-ui-express'
+import swaggerDocs from './swagger.json' with { type: 'json' }
 
 // Importa as rotas de usuários (ajuste o caminho se renomear o arquivo)
 import userRouter from './controller/users.js'
 // Importa o middleware global de tratamento de erros
 import { errorHandler } from './middlewares/errorHandler.js'
-
-// No Node.js moderno com ESM ("type": "module"), JSONs precisam de 'with { type: "json" }'
-// Descomente a linha abaixo quando criar o arquivo swagger.json:
-// import swaggerDocs from './swagger.json' with { type: 'json' }
 
 const app = express()
 
@@ -29,8 +26,7 @@ app.use(
 )
 
 // Configuração da documentação Swagger (montada diretamente no app)
-// Descomente quando o swagger.json estiver pronto:
-// app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocs))
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocs))
 
 // Rota de Health Check (útil para testar rapidamente se a API está online)
 app.get('/health', (_req, res) => {

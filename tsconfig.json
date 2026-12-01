@@ -1,29 +1,73 @@
 {
-  // Visit https://aka.ms/tsconfig to read more about this file
   "compilerOptions": {
-    // File Layout
+    /* =====================================================================
+     * ESTRUTURA DE PASTAS
+     * ===================================================================== */
+    // Diretório raiz onde está o código-fonte TypeScript
     "rootDir": "./src",
+    // Diretório onde os arquivos JavaScript compilados serão salvos
     "outDir": "./dist",
-    "forceConsistentCasingInFileNames": true,
-    // Environment Settings
-    // See also https://aka.ms/tsconfig/module
+
+    /* =====================================================================
+     * AMBIENTE E MÓDULOS (NODE.JS MODERNO + ESM)
+     * ===================================================================== */
+    // Versão do JavaScript gerada na saída (ES2023 é estável para Node.js moderno)
+    "target": "es2023",
+    // Usa o sistema nativo de módulos do Node.js (exige extensões .js nos imports relativos)
     "module": "nodenext",
-    "target": "esnext",
+    // Estratégia de resolução de pacotes compatível com ESM e package.json "exports"
+    "moduleResolution": "nodenext",
+    // Inclui apenas as tipagens globais do Node.js (evita conflitos com tipos de navegador/DOM)
     "types": ["node"],
-    // Other Outputs
-    "sourceMap": true,
-    "declaration": true,
-    "declarationMap": true,
-    // Stricter Typechecking Options
-    "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": true,
-    "strict": true,
-    "jsx": "react-jsx",
+    // Permite importar arquivos .json diretamente (essencial para o swagger.json)
+    "resolveJsonModule": true,
+
+    /* =====================================================================
+     * INTEROPERABILIDADE E SINTAXE ESM
+     * ===================================================================== */
+    // Facilita a importação de bibliotecas antigas (CommonJS) usando sintaxe ES Modules
+    "esModuleInterop": true,
+    // Obriga o uso explícito de `import { type X }` para tipos, evitando imports fantasmas no JS final
+    "verbatimModuleSyntax": true,
+    // Garante que apenas sintaxes TS apagáveis sejam usadas (compatível com execução nativa no Node)
+    "erasableSyntaxOnly": true,
+    // Garante que cada arquivo possa ser transpilado de forma independente (exigido pelo Vitest)
     "isolatedModules": true,
+    // Evita erros de importação entre Windows (case-insensitive) e Linux (case-sensitive)
+    "forceConsistentCasingInFileNames": true,
+
+    /* =====================================================================
+     * TIPAGEM ESTRITA (SEGURANÇA EM TEMPO DE COMPILAÇÃO)
+     * ===================================================================== */
+    // Ativa todas as verificações rígidas padrão do TypeScript (noImplicitAny, strictNullChecks, etc.)
+    "strict": true,
+    // Adiciona `| undefined` ao acessar índices de arrays ou objetos dinâmicos (evita crashes)
+    "noUncheckedIndexedAccess": true,
+    // Impede atribuir `undefined` explicitamente a propriedades opcionais (`prop?: string`)
+    "exactOptionalPropertyTypes": true,
+    // Gera erro se um import sem valores (ex: `import './setup.js'`) apontar para um arquivo inexistente
     "noUncheckedSideEffectImports": true,
-    "skipLibCheck": true,
-    "resolveJsonModule": true
+
+    /* =====================================================================
+     * SAÍDA E PERFORMANCE DE COMPILAÇÃO
+     * ===================================================================== */
+    // Gera arquivos .js.map para permitir depurar o código TS original em caso de erro
+    "sourceMap": true,
+    // Remove todos os comentários dos arquivos .js gerados na pasta dist (deixa o build mais leve)
+    "removeComments": true,
+    // Pula a verificação de tipos dentro da pasta node_modules para acelerar a compilação
+    "skipLibCheck": true
   },
+
+  // Arquivos e pastas que o TypeScript deve compilar e copiar para o dist
   "include": ["./src/**/*", "./src/**/*.json"],
-  "exclude": ["build", "node_modules", "dist"]
+
+  // Arquivos ignorados na compilação de produção (testes são rodados direto pelo Vitest)
+  "exclude": [
+    "node_modules",
+    "dist",
+    "build",
+    "**/*.spec.ts",
+    "**/*.test.ts"
+  ]
 }
